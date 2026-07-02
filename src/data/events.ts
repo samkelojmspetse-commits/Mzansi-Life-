@@ -1,0 +1,120 @@
+import { GameEvent } from '../types/game';
+
+export const EVENT_TEMPLATES = {
+  career: [
+    {
+      title: 'Promotion!',
+      description: 'You received a promotion at work. Your salary increases by 10%.',
+      category: 'career' as const,
+      effectsStats: { happiness: 10, stress: -5 },
+      effectsWealth: 5000,
+      probability: 0.1,
+    },
+    {
+      title: 'Job Loss',
+      description: 'You lost your job due to retrenchment. Time to find new employment.',
+      category: 'career' as const,
+      effectsStats: { happiness: -20, stress: 20 },
+      effectsWealth: -15000,
+      probability: 0.05,
+    },
+    {
+      title: 'Salary Increase',
+      description: 'Your employer gave you a raise in recognition of your work.',
+      category: 'career' as const,
+      effectsStats: { happiness: 5 },
+      effectsWealth: 8000,
+      probability: 0.08,
+    },
+  ],
+  health: [
+    {
+      title: 'Car Accident',
+      description: 'You were involved in a car accident. Medical bills pile up.',
+      category: 'health' as const,
+      effectsStats: { health: -30, stress: 15 },
+      effectsDebt: 25000,
+      probability: 0.03,
+    },
+    {
+      title: 'Regular Check-up',
+      description: 'Your health check-up showed excellent results.',
+      category: 'health' as const,
+      effectsStats: { health: 5, stress: -5 },
+      probability: 0.1,
+    },
+    {
+      title: 'Illness',
+      description: 'You caught a nasty flu and had to take time off work.',
+      category: 'health' as const,
+      effectsStats: { health: -15, happiness: -10 },
+      probability: 0.08,
+    },
+  ],
+  relationship: [
+    {
+      title: 'Met Someone Special',
+      description: 'You met someone who could become important in your life.',
+      category: 'relationship' as const,
+      effectsStats: { happiness: 15, stress: -5 },
+      probability: 0.1,
+    },
+    {
+      title: 'Break-up',
+      description: 'A relationship came to an end.',
+      category: 'relationship' as const,
+      effectsStats: { happiness: -20, stress: 10 },
+      probability: 0.05,
+    },
+  ],
+  financial: [
+    {
+      title: 'Tax Refund',
+      description: 'SARS returned money to you. Unexpected windfall!',
+      category: 'financial' as const,
+      effectsStats: { happiness: 10 },
+      effectsWealth: 12000,
+      probability: 0.08,
+    },
+    {
+      title: 'Unexpected Bill',
+      description: 'An emergency expense appeared out of nowhere.',
+      category: 'financial' as const,
+      effectsStats: { stress: 10 },
+      effectsWealth: -8000,
+      probability: 0.1,
+    },
+    {
+      title: 'Investment Returns',
+      description: 'Your investments paid off. Money is growing!',
+      category: 'financial' as const,
+      effectsStats: { happiness: 10 },
+      effectsWealth: 20000,
+      probability: 0.05,
+    },
+  ],
+  provincial: [
+    {
+      title: 'Load-shedding Crisis',
+      description: 'Power cuts are affecting your quality of life and work productivity.',
+      category: 'provincial' as const,
+      effectsStats: { stress: 10, happiness: -10 },
+      probability: 0.15,
+    },
+    {
+      title: 'Water Shortage',
+      description: 'Your area is experiencing water restrictions.',
+      category: 'provincial' as const,
+      effectsStats: { stress: 5, happiness: -5 },
+      probability: 0.08,
+    },
+    {
+      title: 'Economic Boom',
+      description: 'The economy is booming! Business opportunities abound.',
+      category: 'provincial' as const,
+      effectsStats: { happiness: 10 },
+      effectsWealth: 15000,
+      probability: 0.05,
+    },
+  ],
+};
